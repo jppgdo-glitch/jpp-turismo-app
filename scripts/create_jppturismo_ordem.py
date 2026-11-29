@@ -15,7 +15,7 @@ DEFAULT_DATA = {
     "itinerario": "000001",
     "data": "29/06/2026 08:00",
     "retorno": "29/06/2026 12:00",
-    "veiculo": "Van Executiva",
+    "veiculo": "Sedã Executivo",
     "operador": "JPP Turismo Executivo",
     "motorista": "A confirmar",
     "guia": "",

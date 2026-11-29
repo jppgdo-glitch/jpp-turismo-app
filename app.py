@@ -414,7 +414,7 @@ PAGE = r"""<!doctype html>
             <label>Data<input name="data" value="29/06/2026 08:00"></label>
             <label>Retorno<input name="retorno" value="29/06/2026 12:00"></label>
             <label>Hora da tabela<input name="hora" value="08:00"></label>
-            <label class="span-2">Veiculo<input name="veiculo" value="Van Executiva"></label>
+            <label class="span-2">Veiculo<input name="veiculo" value="Sedã Executivo"></label>
             <label class="span-2">Operador<input name="operador" value="JPP Turismo Executivo"></label>
             <label class="span-2">Motorista<input name="motorista" value="A confirmar"></label>
             <label class="span-2">Guia<input name="guia"></label>
@@ -735,7 +735,7 @@ PAGE = r"""<!doctype html>
         inf: "0",
         sen: "0",
         free: "0",
-        veiculo: vehicle || "Van Executiva",
+        veiculo: "Sedã Executivo",
         operador: "JPP Turismo Executivo",
         observacao: "Servico privativo",
         vendedor: "JPP TURISMO"
@@ -759,7 +759,7 @@ PAGE = r"""<!doctype html>
         suggestions.push({
           title: "Tour Gran Reserva",
           description: `Casa Valduga, Lidio Carraro, Pizzato e transporte privativo - ${total}`,
-          data: { ...base, servico: "Tour Gran Reserva", servico_detalhe: "Transporte privativo + Casa Valduga + Lidio Carraro + Pizzato", destino: "Vale dos Vinhedos", veiculo: quote.vehicle, cobrar: total, budget_servico: "Tour Gran Reserva", budget_inclusos: "Transporte privativo, Casa Valduga, Lidio Carraro e Pizzato", budget_total: total, budget_por_pessoa: formatMoney(quote.total / (Number(counts.adt) + Number(counts.chd || 0))) + " por pessoa" }
+          data: { ...base, servico: "Tour Gran Reserva", servico_detalhe: "Transporte privativo + Casa Valduga + Lidio Carraro + Pizzato", destino: "Vale dos Vinhedos", veiculo: "Sedã Executivo", cobrar: total, budget_servico: "Tour Gran Reserva", budget_inclusos: "Transporte privativo, Casa Valduga, Lidio Carraro e Pizzato", budget_total: total, budget_por_pessoa: formatMoney(quote.total / (Number(counts.adt) + Number(counts.chd || 0))) + " por pessoa" }
         });
         return suggestions;
       }
@@ -913,8 +913,8 @@ const hasTourOptions = lower.includes("city tour tradicional") && lower.includes
           data: {
             ...base,
             hora: hours.start,
-            data: currentDateWith(hours.start),
-            retorno: currentDateWith(hours.end),
+            // Data mantida do texto colado.
+            // Retorno mantido do texto colado.
             servico: "Passeio pacote premium",
             servico_detalhe: "Carro a disposicao do cliente",
             destino: "Serra Gaucha",
@@ -931,8 +931,8 @@ const hasTourOptions = lower.includes("city tour tradicional") && lower.includes
           data: {
             ...base,
             hora: hours.start,
-            data: currentDateWith(hours.start),
-            retorno: currentDateWith(hours.end),
+            // Data mantida do texto colado.
+            // Retorno mantido do texto colado.
             servico: "Passeio pacote tradicional",
             servico_detalhe: "Carro a disposicao do cliente",
             destino: "Serra Gaucha",

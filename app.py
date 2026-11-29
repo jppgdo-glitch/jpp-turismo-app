@@ -618,19 +618,7 @@ PAGE = r"""<!doctype html>
       return months[name.toLowerCase()] || "";
     }
 
-    function dateByLabel(text, label) {
-      const pattern = new RegExp(label + "\\s*:?\\s*(\\d{1,2})\\s+de\\s+([a-zç]+)\\s+de\\s+(\\d{4})\\s*\\((\\d{1,2}:\\d{2})\\)", "i");
-      let match = text.match(pattern);
-      if (!match) {
-        match = text.match(new RegExp(label + "\\s*:?\\s*(\\d{1,2})\\s+de\\s+([a-zÃ§]+)\\s+de\\s+(\\d{4})", "i"));
-      }
-      if (!match) return "";
-      const day = match[1].padStart(2, "0");
-      const month = monthNumber(match[2]);
-      return month ? `${day}/${month}/${match[3]}${match[4] ? " " + match[4] : ""}` : "";
-    }
-
-    function vehicleFromText(text) {
+    function dateByLabel(text, label) {\n      const numericPattern = new RegExp(label + "\\s*:?\\s*(\\d{1,2})[\\/.-](\\d{1,2})[\\/.-](\\d{4})(?:\\s*(?:[àa]s)?\\s*(\\d{1,2})(?:h|:)(\\d{2}))?", "i");\n      const numericMatch = text.match(numericPattern);\n      if (numericMatch) {\n        const day = numericMatch[1].padStart(2, "0");\n        const month = numericMatch[2].padStart(2, "0");\n        const time = numericMatch[5] ? " " + numericMatch[5].padStart(2, "0") + ":" + numericMatch[6] : "";\n        return day + "/" + month + "/" + numericMatch[3] + time;\n      }\n      const pattern = new RegExp(label + "\\s*:?\\s*(\\d{1,2})\\s+de\\s+([a-zç]+)\\s+de\\s+(\\d{4})\\s*\\((\\d{1,2}:\\d{2})\\)", "i");\n      let match = text.match(pattern);\n      if (!match) {\n        match = text.match(new RegExp(label + "\\s*:?\\s*(\\d{1,2})\\s+de\\s+([a-zÃ§]+)\\s+de\\s+(\\d{4})", "i"));\n      }\n      if (!match) return "";\n      const day = match[1].padStart(2, "0");\n      const month = monthNumber(match[2]);\n      return month ? day + "/" + month + "/" + match[3] + (match[4] ? " " + match[4] : "") : "";\n    }\n    function vehicleFromText(text) {
       const match = text.match(/ve[ií]culo indicado\s*:\s*([^\n\r]+)/i);
       return match ? match[1].trim() : "";
     }
